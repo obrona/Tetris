@@ -95,12 +95,13 @@ export function TetrisGrid({ game }: TetrisGridProps) {
   return (
     <div
       style={{
+        boxSizing: 'content-box',
         position: 'relative',
         height: `${GRID_HEIGHT}px`,
         width: `${GRID_WIDTH}px`,
         background: 'linear-gradient(#ccc 1px, transparent 1px), linear-gradient(90deg, #ccc 1px, transparent 1px)',
         backgroundSize: `${CELL_SIZE}px ${CELL_SIZE}px`,
-        border: '2px solid gray'
+        border: '4px solid black'
       }}
     >
       {

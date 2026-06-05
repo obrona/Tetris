@@ -1,4 +1,4 @@
-const numTemplates = 5;
+const numTemplates = 1;
 
 export interface template {
     color: string;
@@ -230,19 +230,8 @@ export class Tetris {
     }
 
     clearRow(r: number) {
-        for (let c = 0; c < this.C; c++) {
-            this.board[r][c] = 'empty';
-        }
-        
-        for (let c = 0; c < this.C; c++) {
-            for (let rr = r - 1; rr >= 0; rr--) {
-                if (rr == 0) {
-                    this.board[rr][c] = 'empty';
-                } else {
-                    this.board[rr + 1][c] = this.board[rr][c];
-                }
-            }
-        }
+        this.board.splice(r, 1);
+        this.board.unshift(Array.from({ length: this.C }, () => 'empty'));
     }
 
     placeTetramino() {
@@ -254,10 +243,10 @@ export class Tetris {
 
     getBottomTopRows() {
         let [br, tr] = [-1, 40];
-        const [pr, _] = this.currTetramino.pivot;
-        for (const [dr, _] of this.currTetramino.vectors) {
-            br = Math.max(pr + dr);
-            tr = Math.min(pr + dr)
+        const pr = this.currTetramino.pivot[0];
+        for (const [dr] of this.currTetramino.vectors) {
+            br = Math.max(br, pr + dr);
+            tr = Math.min(tr, pr + dr);
         }
         return [br, tr];
     }
@@ -267,7 +256,7 @@ export class Tetris {
             this.placeTetramino();
             
             const [br, tr] = this.getBottomTopRows();
-            const cnt = tr - br + 1;
+            const cnt = br - tr + 1;
             let currRow = br;
             for (let c = 0; c < cnt; c++) {
                 if (this.canClearRow(currRow)) {
@@ -292,8 +281,6 @@ export class Tetris {
         }
     }
 }
-
-
 
 
 
