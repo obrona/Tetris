@@ -33,6 +33,25 @@ function TetraminoCell({ r, c, color }: TetraminoCellProps) {
   )
 }
 
+function ShadowTetraminoCell({ r, c, color }: TetraminoCellProps) {
+  const [offsetR, offsetC] = findOffset(r, c);
+
+  return (
+    <div 
+      style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
+        height: `${CELL_SIZE}px`,
+        width: `${CELL_SIZE}px`,
+        transform: `translate(${offsetC}px, ${offsetR}px)`,
+        backgroundColor: color,
+        opacity: '0.25',
+      }}
+    />
+  )
+}
+
 interface BoardCellProps {
   r: number;
   c: number;
@@ -113,9 +132,11 @@ export function TetrisGrid({ game }: TetrisGridProps) {
             return <BoardCell key={i} r={r - 4} c={c} />
           } else if (game.isTetraminoCell(r, c)) {
             return <TetraminoCell key={i} r={r - 4} c={c} color={game.currTetramino.color} />
-          } else {
-            return null;
+          } else if (game.isShadowTetraminoCell(r, c) && !game.gameOver) {
+            return <ShadowTetraminoCell key={i} r={r - 4} c={c} color={game.currTetramino.color} />
           }
+          
+          return null;
         })
       }
 

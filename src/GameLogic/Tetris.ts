@@ -84,6 +84,7 @@ export class Tetris {
     
     board: Block[][];
     currTetramino: tetramino;
+    shadowPivot: number[] = [-1, -1];
     score: number = 0;
     isPaused: boolean = true;
     gameOver: boolean = false; // game over when you hit 
@@ -138,8 +139,10 @@ export class Tetris {
         for (const [dr, dc] of this.currTetramino.vectors) {
             if (!this.isValid(pr + dr, pc + dc)) {
                 this.gameOver = true;
+                return;
             }
         }
+        this.getShadowTetraminoPivot();
     }
 
     // Q for clockwise
@@ -155,6 +158,7 @@ export class Tetris {
         }
         
         this.currTetramino.vectors = this.currTetramino.vectors.map(vec => rotateClockwise(vec));
+        this.getShadowTetraminoPivot();
         this.updateFn();
     }
 
@@ -171,6 +175,7 @@ export class Tetris {
         }
 
         this.currTetramino.vectors = this.currTetramino.vectors.map(vec => rotateAntiClockwise(vec));
+        this.getShadowTetraminoPivot();
         this.updateFn();
     }
 
@@ -188,6 +193,7 @@ export class Tetris {
         }
 
         this.currTetramino.pivot = [pr + r, pc + c];
+        this.getShadowTetraminoPivot();
     }
 
     move(dir: 'left' | 'right' | 'down') {
@@ -210,9 +216,9 @@ export class Tetris {
     }
 
     // the position of currTetramino is valid when calling this function
-    isBlockedDown() {
-        const [pr, pc] = this.currTetramino.pivot;
-        for (const [dr, dc] of this.currTetramino.vectors) {
+    isBlockedDown(tetramino: tetramino = this.currTetramino) {
+        const [pr, pc] = tetramino.pivot;
+        for (const [dr, dc] of tetramino.vectors) {
             const r = pr + dr + 1;
             const c = pc + dc;
             if (r == this.R || this.board[r][c] == 'full') {
@@ -249,6 +255,21 @@ export class Tetris {
             tr = Math.min(tr, pr + dr);
         }
         return [br, tr];
+    }
+
+    getShadowTetraminoPivot() {
+        const [pr, pc] = this.currTetramino.pivot;
+        for (let r = pr; r < this.R; r++) {
+            if (this.isBlockedDown({...this.currTetramino, pivot: [r, pc]})) {
+                this.shadowPivot = [r, pc];
+            }
+        }
+    }
+
+    isShadowTetraminoCell(r: number, c: number) {
+        const [pr, pc] = this.shadowPivot;
+        const [dr, dc] = [r - pr, c - pc];
+        return this.currTetramino.vectors.some(([rr, cc]) => dr == rr && dc == cc);
     }
 
     everyTick() {        
