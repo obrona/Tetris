@@ -21,6 +21,9 @@ function TetraminoCell({ r, c, color }: TetraminoCellProps) {
   return (
     <div 
       style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
         height: `${CELL_SIZE}px`,
         width: `${CELL_SIZE}px`,
         transform: `translate(${offsetC}px, ${offsetR}px)`,
@@ -41,6 +44,9 @@ function BoardCell({ r, c }: BoardCellProps) {
   return (
     <div
       style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
         height: `${CELL_SIZE}px`,
         width: `${CELL_SIZE}px`,
         transform: `translate(${offsetC}px, ${offsetR}px)`,
@@ -84,7 +90,7 @@ export function TetrisGrid({ game }: TetrisGridProps) {
     window.addEventListener('keydown', handleKey);
 
     return () => window.removeEventListener('keydown', handleKey);
-  })
+  }, [game])
 
   return (
     <div
