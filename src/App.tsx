@@ -9,7 +9,7 @@ function App() {
     <div className='min-h-screen w-screen grid grid-rows-[64px_1fr]'>
       <header className='[grid-area:1/1/2/-1] bg-blue-400 flex items-center justify-between gap-2 px-3 py-1'>
         <div className='text-xl px-2 py-1 rounded-sm bg-white'>
-          Score: 0
+          Score: {game.score * 100}
         </div>
 
         <button 
@@ -19,7 +19,7 @@ function App() {
           }}
         >
 
-          {false ? '▸' : '\u23F8\uFE0E'}
+          {game.isPaused ? '▸' : '\u23F8\uFE0E'}
         </button>
         <button
           className='text-xl px-2 py-1 rounded-sm bg-white text-red-400 hover:scale-105'

@@ -99,13 +99,15 @@ export class Tetris {
 
     start() {
         if (!this.isPaused || this.gameOver) return;
-        
+
         this.isPaused = false;
         this.everyTick();
         this.updateFn();
     }
 
     pause() {
+        if (this.isPaused || this.gameOver) return;
+        
         this.isPaused = true;
         clearTimeout(this.timeout);
         this.updateFn();
@@ -270,6 +272,7 @@ export class Tetris {
             for (let c = 0; c < cnt; c++) {
                 if (this.canClearRow(currRow)) {
                     this.clearRow(currRow);
+                    this.score++;
                 } else {
                     currRow--;
                 }
@@ -285,7 +288,7 @@ export class Tetris {
         this.updateFn();
 
         if (!this.gameOver) {
-            this.timeout = setTimeout(() => this.everyTick(), 600);
+            this.timeout = setTimeout(() => this.everyTick(), 500);
         }
     }
 }

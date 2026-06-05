@@ -6,6 +6,7 @@ export function useTetris() {
   const [game, setGame] = useState<Tetris>(new Tetris(tick))
 
   function tick() {
+    console.log('hello');
     setUpdate(t => !t);
   }
 

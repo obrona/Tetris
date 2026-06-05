@@ -21,7 +21,9 @@ function TetraminoCell({ r, c, color }: TetraminoCellProps) {
   return (
     <div 
       style={{
-        transform: `translate(${offsetR}px, ${offsetC}px)`,
+        height: `${CELL_SIZE}px`,
+        width: `${CELL_SIZE}px`,
+        transform: `translate(${offsetC}px, ${offsetR}px)`,
         backgroundColor: color,
       }}
     />
@@ -39,7 +41,9 @@ function BoardCell({ r, c }: BoardCellProps) {
   return (
     <div
       style={{
-        transform: `translate(${offsetR}px, ${offsetC}px)`,
+        height: `${CELL_SIZE}px`,
+        width: `${CELL_SIZE}px`,
+        transform: `translate(${offsetC}px, ${offsetR}px)`,
         backgroundColor: 'gray',
       }}
     />
@@ -99,9 +103,9 @@ export function TetrisGrid({ game }: TetrisGridProps) {
           const c = i % 10;
           
           if (game.board[r][c] == 'full') {
-            return <BoardCell r={r - 4} c={c} />
+            return <BoardCell key={i} r={r - 4} c={c} />
           } else if (game.isTetraminoCell(r, c)) {
-            return <TetraminoCell r={r - 4} c={c} color={game.currTetramino.color} />
+            return <TetraminoCell key={i} r={r - 4} c={c} color={game.currTetramino.color} />
           } else {
             return null;
           }
