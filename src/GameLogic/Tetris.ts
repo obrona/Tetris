@@ -1,3 +1,5 @@
+import { Timeout } from "./Timeout";
+
 const numTemplates = 1;
 
 export interface template {
@@ -90,19 +92,23 @@ export class Tetris {
     gameOver: boolean = false; // game over when you hit 
     
     updateFn: () => void;
-    timeout: number = -1;
+    timeout: Timeout<() => void>;
+
+    delay: number = 1000;
 
     constructor(updateFn: () => void = () => {}) {
         this.board = Array.from({ length: this.R }, () => Array.from({ length: this.C }, () => 'empty'));
         this.currTetramino = initTetramino(0, 3, 0);
+        
         this.updateFn = updateFn;
+        this.timeout = new Timeout(() => this.everyTick(), this.delay, false);
     }
 
     start() {
         if (!this.isPaused || this.gameOver) return;
 
         this.isPaused = false;
-        this.everyTick();
+        this.timeout.start();
         this.updateFn();
     }
 
@@ -110,7 +116,7 @@ export class Tetris {
         if (this.isPaused || this.gameOver) return;
         
         this.isPaused = true;
-        clearTimeout(this.timeout);
+        this.timeout.pause();
         this.updateFn();
     }
 
@@ -299,7 +305,7 @@ export class Tetris {
         this.updateFn();
 
         if (!this.gameOver) {
-            this.timeout = setTimeout(() => this.everyTick(), 500);
+            this.timeout = new Timeout(() => this.everyTick(), this.delay, true);
         }
     }
 }
