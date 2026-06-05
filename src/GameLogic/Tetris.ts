@@ -235,7 +235,7 @@ export class Tetris {
         }
         
         for (let c = 0; c < this.C; c++) {
-            for (let rr = r - 1; r >= 0; r--) {
+            for (let rr = r - 1; rr >= 0; rr--) {
                 if (rr == 0) {
                     this.board[rr][c] = 'empty';
                 } else {
