@@ -1,6 +1,6 @@
 import { Timeout } from "./Timeout";
 
-const numTemplates = 1;
+const numTemplates = 5;
 
 export interface template {
     color: string;
@@ -94,7 +94,7 @@ export class Tetris {
     updateFn: () => void;
     timeout: Timeout<() => void>;
 
-    delay: number = 1000;
+    delay: number = 500;
 
     constructor(updateFn: () => void = () => {}) {
         this.board = Array.from({ length: this.R }, () => Array.from({ length: this.C }, () => 'empty'));
