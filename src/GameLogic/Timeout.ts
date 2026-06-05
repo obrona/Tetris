@@ -5,7 +5,7 @@
 export class Timeout<T extends (... args: any[]) => void> {
     fn: T
     lastStart: number;
-    timeoutId: number = -1; // -1
+    timeoutId: number = -1; // -1 means no timeout set.
     remaining: number;
     args: Parameters<T>;
 
