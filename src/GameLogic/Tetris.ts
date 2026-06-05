@@ -262,6 +262,7 @@ export class Tetris {
         for (let r = pr; r < this.R; r++) {
             if (this.isBlockedDown({...this.currTetramino, pivot: [r, pc]})) {
                 this.shadowPivot = [r, pc];
+                return;
             }
         }
     }
