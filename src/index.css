@@ -3,3 +3,13 @@
 body {
   margin: 0;
 }
+
+@keyframes expand-contract {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.2);
+  }
+}

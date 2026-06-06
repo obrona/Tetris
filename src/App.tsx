@@ -31,10 +31,19 @@ function App() {
 
   return (
     <div className='min-h-screen w-screen grid grid-rows-[64px_1fr]'>
-      <header className='[grid-area:1/1/2/-1] bg-blue-400 flex items-center justify-between gap-2 px-3 py-1'>
+      <header className='[grid-area:1/1/2/-1] bg-blue-400 flex items-center gap-2 px-3 py-1 relative'>
         <div className='text-xl px-2 py-1 rounded-sm bg-white'>
           Score: {game.score * 100}
         </div>
+
+        {game.gameOver && 
+          <div 
+            className='text-xl text-red-500 bg-white px-3 py-1 rounded-sm animate-[expand-contract_1.5s_ease-in-out_infinite] 
+                      absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2'
+          >
+            Game Over!
+          </div>
+        }
 
         <button 
           className='text-xl px-3 py-1 rounded-sm bg-white hover:scale-105 ml-auto'

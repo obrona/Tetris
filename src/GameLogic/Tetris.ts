@@ -138,7 +138,7 @@ export class Tetris {
     }
 
     // spawn in a fixed position (the middle) with a fixed orientation
-    // if cannot game is over.
+    // if cannot game is over. This, so far is the only game over condition.
     spawnTetramino() {
         const [pr, pc] = [1, 4];
         this.currTetramino = initTetramino(pr, pc, Math.floor(Math.random() * numTemplates));
@@ -153,7 +153,7 @@ export class Tetris {
 
     // Q for clockwise
     rotateClockwise() {
-        if (this.isPaused) return;
+        if (this.isPaused || this.gameOver) return;
         
         const [pr, pc] = this.currTetramino.pivot;
         for (const [dr, dc] of this.currTetramino.vectors) {
@@ -170,7 +170,7 @@ export class Tetris {
 
     // E for anticlockwise
     rotateAnticlockwise() {
-        if (this.isPaused) return;
+        if (this.isPaused || this.gameOver) return;
 
         const [pr, pc] = this.currTetramino.pivot;
         for (const [dr, dc] of this.currTetramino.vectors) {
@@ -203,7 +203,7 @@ export class Tetris {
     }
 
     move(dir: 'left' | 'right' | 'down') {
-        if (this.isPaused) return;
+        if (this.isPaused || this.gameOver) return;
 
         let [r, c] = [0, 0]
         switch (dir) {
